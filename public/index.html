@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MBR 膜生物反应器污染模拟器</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<header>
+  <h1>MBR 膜生物反应器污染模拟</h1>
+  <div class="subtitle">实时模拟滤饼层与浓差极化对跨膜压差的影响</div>
+</header>
+
+<main>
+  <div class="top-panel">
+    <div class="control-panel">
+      <h2>操作参数</h2>
+
+      <div class="control-group">
+        <label>通量 J (L/m²·h)
+          <span class="value" id="fluxVal">20.0</span>
+        </label>
+        <input type="range" id="fluxSlider" min="5" max="60" step="0.5" value="20">
+      </div>
+
+      <div class="control-group">
+        <label>曝气强度 SADm (m³/m²·h)
+          <span class="value" id="aerationVal">0.50</span>
+        </label>
+        <input type="range" id="aerationSlider" min="0.1" max="2.5" step="0.05" value="0.5">
+      </div>
+
+      <div class="control-group">
+        <label>MLSS (mg/L)
+          <span class="value" id="mlssVal">8000</span>
+        </label>
+        <input type="range" id="mlssSlider" min="2000" max="15000" step="100" value="8000">
+      </div>
+
+      <div class="control-group">
+        <label>温度 (°C)
+          <span class="value" id="tempVal">20</span>
+        </label>
+        <input type="range" id="tempSlider" min="5" max="35" step="0.5" value="20">
+      </div>
+
+      <div class="control-group">
+        <label>粘度修正系数
+          <span class="value" id="viscVal">1.00</span>
+        </label>
+        <input type="range" id="viscSlider" min="0.8" max="1.5" step="0.01" value="1.0">
+      </div>
+
+      <div class="button-row">
+        <button id="saveParamsBtn" class="btn-primary">保存参数</button>
+        <button id="loadParamsBtn" class="btn-secondary">读取参数</button>
+      </div>
+    </div>
+
+    <div class="data-panel">
+      <h2>实时数据</h2>
+      <div class="data-grid">
+        <div class="data-item">
+          <span class="data-label">运行时间</span>
+          <span class="data-value" id="timeVal">0 s</span>
+        </div>
+        <div class="data-item">
+          <span class="data-label">TMP 跨膜压差</span>
+          <span class="data-value" id="tmpVal">0.0 kPa</span>
+        </div>
+        <div class="data-item">
+          <span class="data-label">滤饼层阻力 Rc</span>
+          <span class="data-value" id="rcVal">0.00</span>
+        </div>
+        <div class="data-item">
+          <span class="data-label">孔堵阻力 Rp</span>
+          <span class="data-value" id="rpVal">0.00</span>
+        </div>
+        <div class="data-item">
+          <span class="data-label">不可逆阻力 Rip</span>
+          <span class="data-value" id="ripVal">0.00</span>
+        </div>
+        <div class="data-item">
+          <span class="data-label">总阻力 Rt</span>
+          <span class="data-value" id="rtVal">0.00</span>
+        </div>
+        <div class="data-item">
+          <span class="data-label">膜面浓度 Cs</span>
+          <span class="data-value" id="csVal">8000 mg/L</span>
+        </div>
+        <div class="data-item">
+          <span class="data-label">滤饼厚度</span>
+          <span class="data-value" id="cakeVal">0.0 μm</span>
+        </div>
+        <div class="data-item">
+          <span class="data-label">剪切力 τ</span>
+          <span class="data-value" id="shearVal">0.00</span>
+        </div>
+        <div class="data-item">
+          <span class="data-label">胶体占比</span>
+          <span class="data-value" id="colloidVal">0%</span>
+        </div>
+        <div class="data-item">
+          <span class="data-label">絮体占比</span>
+          <span class="data-value" id="flocVal">0%</span>
+        </div>
+        <div class="data-item">
+          <span class="data-label">EPS占比</span>
+          <span class="data-value" id="epsVal">0%</span>
+        </div>
+        <div class="data-item">
+          <span class="data-label">污染状态</span>
+          <span class="data-value" id="statusVal">正常</span>
+        </div>
+      </div>
+
+      <div class="control-row">
+        <button id="startBtn" class="btn-primary">▶ 开始模拟</button>
+        <button id="pauseBtn" class="btn-secondary">⏸ 暂停</button>
+        <button id="resetBtn" class="btn-danger">↺ 重置</button>
+        <button id="cleanBtn" class="btn-clean">🫧 反冲洗</button>
+        <button id="chemCleanBtn" class="btn-chem">⚗ 化学清洗</button>
+      </div>
+
+      <div class="save-row">
+        <button id="snapshotBtn" class="btn-secondary">📸 保存快照</button>
+        <button id="clearDataBtn" class="btn-danger">🗑 清空数据</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="canvas-container">
+    <canvas id="mbrCanvas" width="900" height="500"></canvas>
+    <div class="canvas-legend">
+      <span class="legend-item"><span class="legend-color" style="background:#6fb3ff"></span>混合液</span>
+      <span class="legend-item"><span class="legend-color" style="background:#8b8b8b"></span>膜丝</span>
+      <span class="legend-item"><span class="legend-color" style="background:#5a3a1a"></span>滤饼层</span>
+      <span class="legend-item"><span class="legend-color" style="background:rgba(255,255,255,0.8)"></span>气泡</span>
+      <span class="legend-item"><span class="legend-color" style="background:#ff6b6b"></span>出水</span>
+    </div>
+  </div>
+
+  <div class="bottom-panel">
+    <div class="chart-panel">
+      <h2>TMP 实时曲线</h2>
+      <div class="chart-wrapper">
+        <canvas id="tmpChart"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-panel">
+      <h2>污染热力图（膜丝区域阻力分布）</h2>
+      <div class="heatmap-wrapper">
+        <canvas id="heatmapCanvas" width="600" height="180"></canvas>
+        <div class="heatmap-legend">
+          <span class="heatmap-min">低阻力</span>
+          <div class="heatmap-bar"></div>
+          <span class="heatmap-max">高阻力</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="advanced-panel">
+    <div class="prediction-panel">
+      <h2>🔮 污染预测</h2>
+      <div class="prediction-controls">
+        <div class="control-group">
+          <label>预测时长 (秒)
+            <span class="value" id="predictDurationVal">300</span>
+          </label>
+          <input type="range" id="predictDuration" min="60" max="600" step="30" value="300">
+        </div>
+        <div class="control-group">
+          <label>TMP 阈值 (kPa)
+            <span class="value" id="tmpThresholdVal">40</span>
+          </label>
+          <input type="range" id="tmpThreshold" min="25" max="60" step="1" value="40">
+        </div>
+        <div class="button-row">
+          <button id="predictBtn" class="btn-primary">📈 运行预测</button>
+          <button id="optimizeCleanBtn" class="btn-secondary">⏱ 优化清洗周期</button>
+          <button id="recommendChemBtn" class="btn-chem">🧪 化学品推荐</button>
+        </div>
+      </div>
+      <div class="prediction-result" id="predictionResult">
+        <p class="hint">点击"运行预测"启动离线污染趋势计算（Web Worker 执行，不阻塞界面）</p>
+      </div>
+    </div>
+
+    <div class="recommendation-panel" id="recommendationPanel" style="display:none;">
+      <h2>🧪 清洗推荐</h2>
+      <div id="recommendationContent"></div>
+    </div>
+  </div>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

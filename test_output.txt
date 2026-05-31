@@ -1,0 +1,93 @@
+﻿
+============================================================
+  娴嬭瘯 1锛氭洕姘斿己搴﹀ TMP 涓婂崌閫熺巼鐨勫奖鍝?============================================================
+
+  [1.1] 鍓垏鍔涢殢鏇濇皵鍗曡皟閫掑
+  鉁?PASS  shearForce(0.5) < shearForce(1.0)
+  鉁?PASS  shearForce(1.0) < shearForce(2.0)
+  鉁?PASS  shearForce(2.0) > 3脳 shearForce(0.5)
+
+  [1.2] 楂橀€氶噺 + 浣庢洕姘?鈫?楂?TMP 涓婂崌鐜?    鍒濆 TMP=6.90kPa, 120s 鍚?TMP=2113.43kPa, Rc=105.911
+  鉁?PASS  120s 鍐?TMP 涓婂崌 > 8 kPa
+  鉁?PASS  婊らゼ灞傞樆鍔?> 0.8
+
+  [1.3] 鐩稿悓閫氶噺 + 楂樻洕姘?鈫?浣?TMP 涓婂崌鐜?    鍒濆 TMP=6.01kPa, 120s 鍚?TMP=6.69kPa, Rc=0.000
+  鉁?PASS  120s 鍐?TMP 涓婂崌 < 4 kPa
+  鉁?PASS  婊らゼ灞傞樆鍔?< 0.5
+
+  [1.4] 瀵规瘮锛氬悓閫氶噺涓嶅悓鏇濇皵鐨?TMP 鏂滅巼
+    浣庢洕姘旈€熺巼=17.687kPa/s, 楂樻洕姘旈€熺巼=0.006kPa/s
+  鉁?PASS  楂樻洕姘?TMP 涓婂崌鐜?< 浣庢洕姘?TMP 涓婂崌鐜?  鉁?PASS  楂樻洕姘?TMP 涓婂崌鐜囦负浣庢洕姘旂殑 < 60%
+
+  [1.5] 涓寸晫鍓垏鍔涢獙璇侊細寮烘洕姘斾笅鏃犳矇绉?    Rc=0.0000, 娌夌Н閲?0.0000
+  鉁?PASS  寮烘洕姘?2.5)涓?60s 婊らゼ闃诲姏 < 0.2
+
+============================================================
+  娴嬭瘯 2锛氶€氶噺瀵规薄鏌撳懆鏈熺殑褰卞搷
+============================================================
+
+  [2.1] 閫氶噺 20 LMH 涓?120s 涓嶅彲閫嗛樆鍔涙瀬灏?    Rip=0.0029, Rc=0.000, TMP=3.11kPa
+  鉁?PASS  涓嶅彲閫嗛樆鍔?< 0.05
+  鉁?PASS  TMP < 50 kPa
+
+  [2.2] 閫氶噺 60 LMH 涓?60s 涓嶅彲閫嗛樆鍔涙樉钁楋紝TMP 蹇€熶笂鍗?    Rip=0.0326, Rc=21.195, TMP=647.60kPa
+  鉁?PASS  涓嶅彲閫嗛樆鍔?> 0.02
+  鉁?PASS  TMP > 15 kPa
+
+  [2.3] 鍙嶅啿娲楀悗楂橀€氶噺浠嶄繚鐣欎笉鍙€嗛樆鍔?    鍙嶅啿娲楀墠: Rc=35.326, Rip=0.0543
+    鍙嶅啿娲楀悗: Rc=1.680, Rip=0.0543
+  鉁?PASS  鍙嶅啿娲楀悗婊らゼ闃诲姏 < 鍙嶅啿娲楀墠鐨?15%
+  鉁?PASS  鍙嶅啿娲楀悗涓嶅彲閫嗛樆鍔?> 鍙嶅啿娲楀墠鐨?90%
+  鉁?PASS  涓嶅彲閫嗛樆鍔涙湭琚弽鍐叉礂娓呴櫎
+
+  [2.4] 姹℃煋鍛ㄦ湡瀵规瘮锛歍MP 涓婂崌閫熺巼闅忛€氶噺澧炲姞
+    閫氶噺 20LMH 鈫?100s TMP=3.09kPa, Rip=0.0024
+    閫氶噺 35LMH 鈫?100s TMP=5.67kPa, Rip=0.0112
+    閫氶噺 50LMH 鈫?100s TMP=8.80kPa, Rip=0.0314
+    閫氶噺 60LMH 鈫?100s TMP=1073.32kPa, Rip=0.0543
+  鉁?PASS  閫氶噺 35LMH 鐨?100s TMP > 20LMH
+  鉁?PASS  閫氶噺 50LMH 鐨?100s TMP > 35LMH
+  鉁?PASS  閫氶噺 60LMH 鐨?100s TMP > 50LMH
+  鉁?PASS  閫氶噺 35LMH 鐨勪笉鍙€嗛樆鍔?> 20LMH
+  鉁?PASS  閫氶噺 50LMH 鐨勪笉鍙€嗛樆鍔?> 35LMH
+  鉁?PASS  閫氶噺 60LMH 鐨勪笉鍙€嗛樆鍔?> 50LMH
+  鉁?PASS  60LMH 100s TMP > 2.5脳 20LMH
+
+  [2.5] 涓嶅彲閫嗛樆鍔涗笌閫氶噺鐨勮秴绾挎€у叧绯?    20LMH Rip=0.0048, 50LMH Rip=0.0628, 鍊嶆暟=13.0
+  鉁?PASS  50LMH 涓嶅彲閫嗛樆鍔?> 10脳 20LMH
+
+============================================================
+  娴嬭瘯 3锛氬悗绔?API 闃诲姏鍒嗗竷瀛楁楠岃瘉
+============================================================
+
+  [3.1] POST /api/snapshot 鎺ユ敹鏂板瓧娈?  鉁?PASS  POST 蹇収杩斿洖 success: true
+
+  [3.2] GET /api/snapshots 杩斿洖瀹屾暣闃诲姏鍒嗚В
+  鉁?PASS  杩斿洖闈炵┖鏁扮粍
+    鏈€鏂板揩鐓у瓧娈? ["id","time_sec","flux","aeration","mlss","tmp","r_cake","r_pore","r_pore_rev","r_pore_irrev","r_total","c_bulk","c_surface","cake_thickness","shear_force","cleaning_active","created_at"]
+  鉁?PASS  鍖呭惈 r_pore_rev 瀛楁
+  鉁?PASS  鍖呭惈 r_pore_irrev 瀛楁
+  鉁?PASS  鍖呭惈 shear_force 瀛楁
+  鉁?PASS  r_pore_rev + r_pore_irrev 鈮?r_pore
+
+  [3.3] POST /api/snapshot 缂哄皯 r_pore_irrev 鏃堕粯璁?0
+  鉁?PASS  缂哄け瀛楁涔熻兘鎺ュ彈锛堟湁榛樿鍊硷級
+
+  [3.4] POST /api/cleaning 璁板綍鍥炴敹鐜?  鉁?PASS  娓呮礂璁板綍杩斿洖 success
+
+  [3.5] GET /api/cleanings 杩斿洖璁板綍
+  鉁?PASS  杩斿洖娓呮礂璁板綍鏁扮粍
+  鉁?PASS  鍖呭惈 recovery_pct 瀛楁
+
+============================================================
+  娴嬭瘯缁撴灉锛?5 閫氳繃 / 0 澶辫触
+============================================================
+node : Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\asy
+nc.c, line 76
+所在位置 行:1 字符: 65
++ ... sktop\AI_solo_coder\AI_solo_coder_task_645; node test.js 2>&1 | Out-F ...
++                                                 ~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Assertion faile...sync.c, line 76 
+   :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

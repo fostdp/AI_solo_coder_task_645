@@ -1,0 +1,13 @@
+{
+  "name": "mbr-fouling-simulator",
+  "version": "1.0.0",
+  "description": "污水处理膜生物反应器污染模拟全栈应用",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "sql.js": "^1.11.0"
+  }
+}
